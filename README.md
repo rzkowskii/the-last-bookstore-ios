@@ -1,6 +1,6 @@
 # The Last Bookstore
 
-**A quiet supernatural shop-management game for iPhone and iPad about selling, withholding, or quarantining strange books.**
+**Run the last bookstore in a city of helpful, restless, and dangerous books.**
 
 [Visit the official site](https://rzkowski.com/projects/the-last-bookstore/)
 
@@ -8,13 +8,13 @@
 
 ## How It Works
 
-The Last Bookstore puts you behind the counter of the final bookstore in a city where books can help, haunt, comfort, or harm. Each day, customers arrive with emotional needs. You choose whether to sell a book, withhold it, or lock it away.
+The Last Bookstore puts you behind the counter of a shop where books can help, haunt, comfort, or harm. Each day, customers arrive carrying something they cannot quite name. You decide whether a book belongs in their hands, back on the shelf, or locked away before it does damage.
 
 - Read each customer and choose a book with the right attunement.
-- Weigh Sell, Withhold, and Quarantine decisions before committing.
-- Track consequences through a ledger, recurring arcs, upgrades, events, endings, and replay modifiers.
+- Weigh the risk before you sell, hold back, or quarantine.
+- Watch the ledger remember trust, unrest, debt, arcs, upgrades, endings, and old choices.
 
-## Product Proof
+## Screenshots
 
 ![The Last Bookstore customer decision screenshot](screenshots/customer-decision.png)
 
@@ -26,10 +26,10 @@ The Last Bookstore puts you behind the counter of the final bookstore in a city 
 - Platform: iPhone and iPad
 - Requirement: iOS 17 or later
 - Genre: narrative shop-management game
-- Content: 14-day season, 60 books, 42 customers, recurring arcs, upgrades, events, endings, and saved-run records
-- Current public status: launch-candidate showcase; final App Store release gates remain human-approved
-- Privacy posture: local save data and app-only settings; no account system, analytics, cloud sync, payments, StoreKit, or network feature is intentionally part of the current product scope
+- Scope: one 14-day season with 60 books, 42 customers, recurring arcs, upgrades, events, endings, and saved-run records
+- Status: pre-release showcase; the App Store release is not live yet
+- Privacy: save data and settings stay on device. No accounts, analytics, cloud sync, ads, or in-app purchases are part of the current build
 
 ## Source Code
 
-This public GitHub repository is a promotional pointer only. The Last Bookstore application source code, private configuration, internal documentation, local artifacts, and deployment workflows are not published here.
+This repo is a public preview. The Last Bookstore source code and build pipeline live elsewhere and are not published here.
