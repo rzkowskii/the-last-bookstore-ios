@@ -20,16 +20,16 @@ The Last Bookstore puts you behind the counter of a shop where books can help, h
 
 ![The Last Bookstore ledger screenshot](screenshots/ledger.png)
 
-## Product Facts
+## Quick Facts
 
 - Official site: [rzkowski.com/projects/the-last-bookstore](https://rzkowski.com/projects/the-last-bookstore/)
 - Platform: iPhone and iPad
 - Requirement: iOS 17 or later
 - Genre: narrative shop-management game
-- Scope: one 14-day season with 60 books, 42 customers, recurring arcs, upgrades, events, endings, and saved-run records
-- Status: pre-release showcase; the App Store release is not live yet
-- Privacy: save data and settings stay on device. No accounts, analytics, cloud sync, ads, or in-app purchases are part of the current build
+- Scope: one 14-day season with 60 books, 42 customers, recurring arcs, upgrades, events, endings, and saved runs
+- Status: official site is live; App Store release is not live yet
+- Privacy: progress and settings stay on device. No accounts, analytics, cloud sync, ads, or in-app purchases in the current build
 
 ## Source Code
 
-This repo is a public preview. The Last Bookstore source code and build pipeline live elsewhere and are not published here.
+This repo only contains the public README, page, and screenshots. The app code stays private.
