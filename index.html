@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://rzkowski.com/projects/the-last-bookstore/">
+  <link rel="icon" href="data:,">
+  <title>The Last Bookstore - Public GitHub Stub</title>
+  <meta name="description" content="The Last Bookstore is a quiet supernatural shop-management game for iPhone and iPad. Visit the official site for the product.">
+  <meta property="og:title" content="The Last Bookstore">
+  <meta property="og:description" content="Sell, withhold, or quarantine strange books in a narrative shop-management game for iPhone and iPad.">
+  <meta property="og:url" content="https://rzkowski.com/projects/the-last-bookstore/">
+  <meta property="og:image" content="https://rzkowski.com/projects/the-last-bookstore/shop-scene.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d13;
+      --ink: #101722;
+      --panel: #151d29;
+      --paper: #f1dfbc;
+      --paper-dim: #cdb98e;
+      --text: #f7efe0;
+      --muted: #b6aa96;
+      --line: #3a3028;
+      --teal: #5fb7ae;
+      --gold: #d9a84f;
+      --red: #a55247;
+      --shadow: rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        linear-gradient(180deg, #090d13 0%, #11151d 46%, #0b1017 100%);
+      color: var(--text);
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .sigil {
+      display: inline-grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border: 1px solid rgba(217, 168, 79, 0.48);
+      border-radius: 8px;
+      background: #1a1612;
+      color: var(--gold);
+      font-weight: 900;
+    }
+
+    .nav-link {
+      color: var(--paper-dim);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(320px, 1.12fr);
+      gap: 36px;
+      align-items: center;
+      padding: 52px 0 44px;
+    }
+
+    .eyebrow,
+    .section-kicker,
+    .tag {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--teal);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 10ch;
+      color: var(--paper);
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 60ch;
+      margin: 24px 0 0;
+      color: #ded0b7;
+      font-size: 1.15rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      padding: 0 18px;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      background: var(--gold);
+      color: #170f08;
+    }
+
+    .button.secondary {
+      border: 1px solid rgba(95, 183, 174, 0.42);
+      background: rgba(21, 29, 41, 0.8);
+      color: var(--text);
+    }
+
+    .note {
+      max-width: 62ch;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.96rem;
+    }
+
+    .hero-shot {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0e131b;
+      box-shadow: 0 26px 72px var(--shadow);
+    }
+
+    .hero-shot img {
+      width: 100%;
+      max-height: 760px;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--paper);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-kicker {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .steps,
+    .facts {
+      display: grid;
+      gap: 14px;
+    }
+
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .facts {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .step,
+    .fact,
+    .boundary {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(21, 29, 41, 0.82);
+      padding: 20px;
+    }
+
+    .step strong,
+    .fact strong,
+    .boundary strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--paper);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 1.04rem;
+    }
+
+    .step p,
+    .fact p,
+    .boundary p {
+      margin: 0;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .shot {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0e131b;
+    }
+
+    .shot img {
+      aspect-ratio: 10 / 16;
+      width: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .shot figcaption {
+      margin: 0;
+      padding: 12px 14px 14px;
+      color: #dfd0b6;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 750;
+    }
+
+    .boundary {
+      border-color: rgba(217, 168, 79, 0.42);
+      background: rgba(217, 168, 79, 0.08);
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding: 26px 0 40px;
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 34px;
+      }
+
+      h1 {
+        max-width: none;
+      }
+
+      .steps,
+      .facts,
+      .shots {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title,
+      .footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        width: min(100% - 22px, 1120px);
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="https://rzkowski.com/projects/the-last-bookstore/" rel="canonical">
+        <span class="sigil" aria-hidden="true">TLB</span>
+        <span>The Last Bookstore</span>
+      </a>
+      <a class="nav-link" href="https://rzkowski.com/projects/the-last-bookstore/">Official site</a>
+    </nav>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">A strange book for every need</p>
+        <h1 id="hero-title">The Last Bookstore</h1>
+        <p class="lede">Run the final bookstore in a city where some books are helpful, some are restless, some are dangerous, and some are simply ordinary.</p>
+        <div class="cta-row">
+          <a class="button primary" href="https://rzkowski.com/projects/the-last-bookstore/">Visit the official site</a>
+          <a class="button secondary" href="#screens">View product screens</a>
+        </div>
+        <p class="note">This GitHub repository is a public promotional pointer. The Last Bookstore source code is intentionally not published here.</p>
+      </div>
+      <div class="hero-shot">
+        <img src="screenshots/shop-scene.png" width="1206" height="2622" alt="The Last Bookstore shop scene with the first customer request, shelf choices, and shop status.">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-title">
+        <h2 id="how-title">How It Works</h2>
+        <p class="section-kicker">Read, choose, live with it</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <strong>Read the customer</strong>
+          <p>Each day brings someone with an emotional need, a risk, or a secret the shelves might answer.</p>
+        </div>
+        <div class="step">
+          <strong>Choose the book</strong>
+          <p>Compare attunement, memory, and danger before deciding to Sell, Withhold, or Quarantine.</p>
+        </div>
+        <div class="step">
+          <strong>Carry the consequences</strong>
+          <p>The ledger tracks trust, unrest, debt, recurring arcs, upgrades, endings, and replay records.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="section-title">
+        <h2 id="screens-title">Product Screens</h2>
+        <p class="section-kicker">Real product screenshots</p>
+      </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="screenshots/shop-scene.png" width="1206" height="2622" alt="The Last Bookstore shop scene showing the opening customer and available book choices.">
+          <figcaption>Day 1 shop scene</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/customer-decision.png" width="1206" height="2622" alt="The Last Bookstore decision surface showing Sell, Withhold, and Quarantine outcomes.">
+          <figcaption>Sell, Withhold, or Quarantine</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="screenshots/ledger.png" width="1206" height="2622" alt="The Last Bookstore ledger showing run memory, season progress, and tracked consequences.">
+          <figcaption>Ledger and run memory</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="facts-title">
+      <div class="section-title">
+        <h2 id="facts-title">Product Facts</h2>
+        <p class="section-kicker">Concise by design</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <strong>Platform</strong>
+          <p>iPhone and iPad</p>
+        </div>
+        <div class="fact">
+          <strong>Requires</strong>
+          <p>iOS 17 or later</p>
+        </div>
+        <div class="fact">
+          <strong>Season</strong>
+          <p>14 shop days with customer decisions and closing rhythm</p>
+        </div>
+        <div class="fact">
+          <strong>Status</strong>
+          <p>Launch-candidate public showcase; final release gates remain human-approved</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="boundary-title">
+      <div class="boundary">
+        <strong id="boundary-title">Source Code Boundary</strong>
+        <p>This repository contains only public promotional files and screenshots. The Last Bookstore application source code, private configuration, internal documentation, local artifacts, and deployment workflows are not published here.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>The Last Bookstore public GitHub stub</span>
+      <a href="https://rzkowski.com/projects/the-last-bookstore/">rzkowski.com/projects/the-last-bookstore</a>
+    </footer>
+  </main>
+</body>
+</html>
